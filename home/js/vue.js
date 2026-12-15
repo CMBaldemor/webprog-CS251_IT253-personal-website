@@ -46,7 +46,16 @@ const app = Vue.createApp({
         { src: 'gallery/mamdani.jpg', caption: 'Zohran Mamdani' }
       ],
       selectedPhoto: null,
-      currentYear: new Date().getFullYear()
+      currentYear: new Date().getFullYear(),
+      guestName: '',
+      guestMessage: '',
+      guestbookEntries: [
+        {
+          name: 'Visitor',
+          message: 'Clean portfolio and cool projects!',
+          date: 'Dec 2026'
+        }
+      ],
     };
   },
   methods: {
@@ -85,6 +94,24 @@ const app = Vue.createApp({
       }
 
       this.activeNav = currentNav;
+    },
+    addComment() {
+      const name = this.guestName.trim();
+      const message = this.guestMessage.trim();
+      if (!name || !message) return;
+
+      this.guestbookEntries.unshift({
+        name: name,
+        message: message,
+        date: new Date().toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        })
+      });
+
+      this.guestName = '';
+      this.guestMessage = '';
     }
   }
 });

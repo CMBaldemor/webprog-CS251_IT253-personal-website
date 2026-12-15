@@ -11,168 +11,190 @@
 
 <body>
   <div id="app">
-  <!-- HEADER -->
+    <!-- HEADER -->
 
-  <header class="my-header">
-    <div class="brand">
-      <img src="assets/star.png" alt="">
-      <h1>CM Baldemor</h1>
-    </div>
-    <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="site-navigation"
-      :aria-expanded="drawerOpen ? 'true' : 'false'" @click="openDrawer">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="my-nav" id="site-navigation" aria-label="Main navigation" :class="{ open: drawerOpen }">
-      <button class="drawer-close" type="button" aria-label="Close menu" @click="closeDrawer">&times;</button>
-      <a v-for="item in navItems" :key="item.href" :href="item.href"
-        :class="{ active: activeNav === item.href }" @click="selectNav(item.href)">{{ item.label }}</a>
-    </nav>
-  </header>
-
-  <div class="nav-overlay" :class="{ open: drawerOpen }" @click="closeDrawer"></div>
-
-  <!-- MAIN CONTENT -->
-
-  <main>
-    <!-- HOME -->
-
-    <section id="home" class="my-card home">
-      <div class="home-content">
-        <h1>Hi, I'm <span class="accent">Charles Matthew Baldemor!</span></h1>
-        <p class="subtitle">IT Student &bull; Developer &bull; Creator</p>
-        <p class="description">Welcome to my portfolio! Explore my projects, learn more about me, and feel free
-          to get in touch.</p>
-        <div class="home-buttons">
-          <a href="#about" class="btn btn-primary">About Me</a>
-          <a href="#projects" class="btn btn-secondary">View Projects</a>
-        </div>
+    <header class="my-header">
+      <div class="brand">
+        <img src="assets/star.png" alt="">
+        <h1>CM Baldemor</h1>
       </div>
-      <div class="home-visual">
-        <img src="gallery/pfp.jpg" alt="Charles outdoors" class="floating-art">
-      </div>
-    </section>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="site-navigation"
+        :aria-expanded="drawerOpen ? 'true' : 'false'" @click="openDrawer">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="my-nav" id="site-navigation" aria-label="Main navigation" :class="{ open: drawerOpen }">
+        <button class="drawer-close" type="button" aria-label="Close menu" @click="closeDrawer">&times;</button>
+        <a v-for="item in navItems" :key="item.href" :href="item.href" :class="{ active: activeNav === item.href }"
+          @click="selectNav(item.href)">{{ item.label }}</a>
+      </nav>
+    </header>
 
-    <!-- ABOUT -->
+    <div class="nav-overlay" :class="{ open: drawerOpen }" @click="closeDrawer"></div>
 
-    <section id="about" class="about">
+    <!-- MAIN CONTENT -->
 
-      <!--ABOUT TEXT-->
+    <main>
+      <!-- HOME -->
 
-      <div class="my-card about-text">
-        <h2>About Me</h2>
-        <p>I'm an Information Technology student from Pasay City who enjoys exploring technology, creativity,
-          and design. I'm interested in game development, graphic design, and programming, and I have
-          experience designing websites using OutSystems. Outside of academics, I enjoy playing video games,
-          watching movies and online videos, and playing the piano. I'm also interested in learning new
-          skills, trying new things, and finding opportunities to improve myself.</p>
-        <p>My goal is to become successful in my chosen career, achieve financial stability, and live a
-          comfortable life. My dream is to create projects such as a game or software project that other
-          people can enjoy and appreciate. I'm always looking to learn, build, and improve!</p>
-      </div>
-
-      <!--ABOUT EDUCATION/ACCOMPLISHMENTS-->
-
-      <div class="about-education my-card">
-        <h3>Education</h3>
-        <ol>
-          <li>Padre Burgos Elementary School <span class="badge">2012-2015</span></li>
-          <li>Timoteo Paez Elementary School <span class="badge">2015-2018</span></li>
-          <li>Pasay City National Science High School <span class="badge">2018-2021</span></li>
-          <li>Pasay City East High School <span class="badge">2021-2025</span></li>
-          <li>Asia Pacific College <span class="badge">2025-Present</span></li>
-        </ol>
-        <h3>Achievements</h3>
-        <ol>
-          <li><span class="badge">DOST-SEI Undergraduate Scholar</span></li>
-        </ol>
-      </div>
-
-    </section>
-
-    <!-- PROJECTS -->
-
-    <section id="projects" class="projects">
-      <div class="section-heading">
-        <hr>
-        <h2>Projects</h2>
-        <hr>
-      </div>
-      <div class="project-grid">
-        <a v-for="project in projects" :key="project.name" :href="project.url" target="_blank"
-          rel="noopener noreferrer">
-          <article class="project-card my-card">
-            <img class="project-image" :src="project.image" :alt="project.name">
-            <div class="project-content">
-              <span class="project-tag">{{ project.tag }}</span>
-              <h3>{{ project.name }}</h3>
-              <p>{{ project.description }}</p>
-            </div>
-          </article>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-
-    <section id="gallery" class="gallery">
-      <div class="section-heading">
-        <hr>
-        <h2>Gallery</h2>
-        <hr>
-      </div>
-      <ul class="gallery-masonry">
-        <li v-for="photo in galleryItems" :key="photo.src" class="gallery-card" @click="openLightbox(photo)">
-          <img :src="photo.src" :alt="photo.caption" loading="lazy">
-          <div class="gallery-caption">
-            <span>{{ photo.caption }}</span>
+      <section id="home" class="my-card home">
+        <div class="home-content">
+          <h1>Hi, I'm <span class="accent">Charles Matthew Baldemor!</span></h1>
+          <p class="subtitle">IT Student &bull; Developer &bull; Creator</p>
+          <p class="description">Welcome to my portfolio! Explore my projects, learn more about me, and feel free
+            to get in touch.</p>
+          <div class="home-buttons">
+            <a href="#about" class="btn btn-primary">About Me</a>
+            <a href="#projects" class="btn btn-secondary">View Projects</a>
           </div>
-        </li>
-      </ul>
-    </section>
+        </div>
+        <div class="home-visual">
+          <img src="gallery/pfp.jpg" alt="Charles outdoors" class="floating-art">
+        </div>
+      </section>
 
-    <!-- LIGHTBOX -->
-    <div class="lightbox" :class="{ show: selectedPhoto }"
-      :aria-hidden="selectedPhoto ? 'false' : 'true'" @click.self="closeLightbox">
-      <div class="lightbox-wrapper" v-if="selectedPhoto">
-        <header class="lightbox-header">
-          <span class="lightbox-title">{{ selectedPhoto.caption }}</span>
-          <button type="button" class="lightbox-close" aria-label="Close preview"
-            @click="closeLightbox">&times;</button>
-        </header>
-        <div class="lightbox-body">
-          <img :src="selectedPhoto.src" :alt="selectedPhoto.caption">
+      <!-- ABOUT -->
+
+      <section id="about" class="about">
+
+        <!--ABOUT TEXT-->
+
+        <div class="my-card about-text">
+          <h2>About Me</h2>
+          <p>I'm an Information Technology student from Pasay City who enjoys exploring technology, creativity,
+            and design. I'm interested in game development, graphic design, and programming, and I have
+            experience designing websites using OutSystems. Outside of academics, I enjoy playing video games,
+            watching movies and online videos, and playing the piano. I'm also interested in learning new
+            skills, trying new things, and finding opportunities to improve myself.</p>
+          <p>My goal is to become successful in my chosen career, achieve financial stability, and live a
+            comfortable life. My dream is to create projects such as a game or software project that other
+            people can enjoy and appreciate. I'm always looking to learn, build, and improve!</p>
+        </div>
+
+        <!--ABOUT EDUCATION/ACCOMPLISHMENTS-->
+
+        <div class="about-education my-card">
+          <h3>Education</h3>
+          <ol>
+            <li>Padre Burgos Elementary School <span class="badge">2012-2015</span></li>
+            <li>Timoteo Paez Elementary School <span class="badge">2015-2018</span></li>
+            <li>Pasay City National Science High School <span class="badge">2018-2021</span></li>
+            <li>Pasay City East High School <span class="badge">2021-2025</span></li>
+            <li>Asia Pacific College <span class="badge">2025-Present</span></li>
+          </ol>
+          <h3>Achievements</h3>
+          <ol>
+            <li><span class="badge">DOST-SEI Undergraduate Scholar</span></li>
+          </ol>
+        </div>
+
+      </section>
+
+      <!-- PROJECTS -->
+
+      <section id="projects" class="projects">
+        <div class="section-heading">
+          <hr>
+          <h2>Projects</h2>
+          <hr>
+        </div>
+        <div class="project-grid">
+          <a v-for="project in projects" :key="project.name" :href="project.url" target="_blank"
+            rel="noopener noreferrer">
+            <article class="project-card my-card">
+              <img class="project-image" :src="project.image" :alt="project.name">
+              <div class="project-content">
+                <span class="project-tag">{{ project.tag }}</span>
+                <h3>{{ project.name }}</h3>
+                <p>{{ project.description }}</p>
+              </div>
+            </article>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+
+      <section id="gallery" class="gallery">
+        <div class="section-heading">
+          <hr>
+          <h2>Gallery</h2>
+          <hr>
+        </div>
+        <ul class="gallery-masonry">
+          <li v-for="photo in galleryItems" :key="photo.src" class="gallery-card" @click="openLightbox(photo)">
+            <img :src="photo.src" :alt="photo.caption" loading="lazy">
+            <div class="gallery-caption">
+              <span>{{ photo.caption }}</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- LIGHTBOX -->
+      <div class="lightbox" :class="{ show: selectedPhoto }" :aria-hidden="selectedPhoto ? 'false' : 'true'"
+        @click.self="closeLightbox">
+        <div class="lightbox-wrapper" v-if="selectedPhoto">
+          <header class="lightbox-header">
+            <span class="lightbox-title">{{ selectedPhoto.caption }}</span>
+            <button type="button" class="lightbox-close" aria-label="Close preview"
+              @click="closeLightbox">&times;</button>
+          </header>
+          <div class="lightbox-body">
+            <img :src="selectedPhoto.src" :alt="selectedPhoto.caption">
+          </div>
         </div>
       </div>
-    </div>
-  </main>
+      <!-- GUESTBOOK -->
+      <section id="guestbook" class="guestbook">
+        <div class="section-heading">
+          <h2>Guestbook</h2>
+        </div>
 
-  <!-- CONTACT -->
+        <form class="guestbook-form" @submit.prevent="addComment">
+          <input type="text" v-model="guestName" placeholder="Your name" required>
+          <textarea rows="3" v-model="guestMessage" placeholder="Leave a comment or feedback..." required></textarea>
+          <button type="submit" class="btn-primary">Post Comment</button>
+        </form>
 
-  <footer id="contact" class="contact my-footer">
-    <div class="section-heading">
-      <h2>Contact Me</h2>
-    </div>
-    <div class="social-links">
-      <a href="https://github.com/CMBaldemor" target="_blank" rel="noopener noreferrer" class="social-btn icon-btn"
-        aria-label="Visit my GitHub">
-        <img src="assets/github-brands-solid-full.svg" alt="GitHub">
-      </a>
-      <a href="https://www.facebook.com/CMBaldemor/" target="_blank" rel="noopener noreferrer"
-        class="social-btn icon-btn" aria-label="Visit my Facebook">
-        <img src="assets/facebook-brands-solid-full.svg" alt="Facebook">
-      </a>
-      <a href="mailto:cnbaldemor@student.apc.edu.ph" class="social-btn icon-btn" aria-label="Send email">
-        <img src="assets/envelope-solid-full.svg" alt="Email">
-      </a>
-      <a href="https://www.linkedin.com/in/charles-matthew-baldemor-b93190378/" target="_blank"
-        rel="noopener noreferrer" class="social-btn icon-btn" aria-label="LinkedIn">
-        <img src="assets/linkedin-brands-solid-full.svg" alt="LinkedIn">
-      </a>
-    </div>
-    <p>&copy; <span id="current-year">{{ currentYear }}</span> CM Baldemor. All rights reserved.</p>
+        <ul class="guestbook-list">
+          <li class="guestbook-card" v-for="(entry, index) in guestbookEntries" :key="index">
+            <div class="guestbook-meta">
+              <strong>{{ entry.name }}</strong>
+              <span>{{ entry.date }}</span>
+            </div>
+            <p>{{ entry.message }}</p>
+          </li>
+        </ul>
+      </section>
+    </main>
 
-  </footer>
+    <!-- CONTACT -->
+
+    <footer id="contact" class="contact my-footer">
+      <div class="section-heading">
+        <h2>Contact Me</h2>
+      </div>
+      <div class="social-links">
+        <a href="https://github.com/CMBaldemor" target="_blank" rel="noopener noreferrer" class="social-btn icon-btn"
+          aria-label="Visit my GitHub">
+          <img src="assets/github-brands-solid-full.svg" alt="GitHub">
+        </a>
+        <a href="https://www.facebook.com/CMBaldemor/" target="_blank" rel="noopener noreferrer"
+          class="social-btn icon-btn" aria-label="Visit my Facebook">
+          <img src="assets/facebook-brands-solid-full.svg" alt="Facebook">
+        </a>
+        <a href="mailto:cnbaldemor@student.apc.edu.ph" class="social-btn icon-btn" aria-label="Send email">
+          <img src="assets/envelope-solid-full.svg" alt="Email">
+        </a>
+        <a href="https://www.linkedin.com/in/charles-matthew-baldemor-b93190378/" target="_blank"
+          rel="noopener noreferrer" class="social-btn icon-btn" aria-label="LinkedIn">
+          <img src="assets/linkedin-brands-solid-full.svg" alt="LinkedIn">
+        </a>
+      </div>
+      <p>&copy; <span id="current-year">{{ currentYear }}</span> CM Baldemor. All rights reserved.</p>
+
+    </footer>
   </div>
 
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
